@@ -18,6 +18,9 @@ embedded-io-async = { version = "0.6" }
 embedded-storage = { version = "0.3", optional = true }
 embedded-storage-async = { version = "0.4", optional = true }
 
+# Display support
+embedded-graphics-core = { version = "0.4", optional = true }
+
 embassy-embedded-hal = { version = "0.4" }
 embassy-time = { version = "0.4" }
 embassy-usb = { version = "0.5", features = [
@@ -86,13 +89,20 @@ critical-section = { version = "1.2", optional = true }
 
 [dev-dependencies]
 # A hack for enabling 'std' feature in testing, ref: https://github.com/rust-lang/cargo/issues/2911
-rmk = { path = ".", default-features = false, features = ["std", "log"] }
+rmk = { path = ".", default-features = false, features = [
+    "std",
+    "log",
+    "nice_view",
+    "storage",
+] }
 env_logger = "0.11"
 ctor = "0.5.0"
 rusty-fork = "0.3.0"
+tokio = { version = "1", features = ["macros", "rt", "time"] }
+async-trait = "0.1"
 
 [build-dependencies]
-rmk-config = { path = "../rmk-config", version = "=0.5.6"}
+rmk-config = { path = "../rmk-config", version = "=0.5.6" }
 toml = "0.9"
 serde = "1.0"
 serde_derive = "1.0"
@@ -108,7 +118,7 @@ features = ["split"]
 cortex-m = { version = "0.7" }
 
 [features]
-default = ["col2row", "defmt", "storage", "vial_lock"]
+default = ["col2row", "storage", "vial_lock"]
 
 ## the matrix tester is optional to store matrix state
 matrix_tester = []
@@ -157,6 +167,9 @@ std = [
 
 ## Enable async matrix scan
 async_matrix = ["dep:embedded-hal-async"]
+
+## Enable niceView display support
+nice_view = ["dep:embedded-graphics-core", "dep:embedded-hal-async"]
 
 ## Use rapid debouncer
 rapid_debouncer = []
