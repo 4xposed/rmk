@@ -82,6 +82,8 @@ pub mod controller;
 pub mod debounce;
 pub mod descriptor;
 pub mod direct_pin;
+#[cfg(feature = "nice_view")]
+pub mod display;
 pub mod driver;
 pub mod event;
 pub mod fork;
